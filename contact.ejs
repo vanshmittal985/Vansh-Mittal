@@ -1,0 +1,87 @@
+<%- include('partials/header') %>
+<div class="page-hero">
+  <div class="container">
+    <h1>Get In <span class="gradient-text">Touch</span></h1>
+    <p>Fill the form and we'll contact you within 24 hours</p>
+  </div>
+</div>
+<section class="section">
+  <div class="container">
+    <% if (success_msg && success_msg.length > 0) { %><div class="alert alert-success"><i class="fas fa-check-circle"></i> <%= success_msg %></div><% } %>
+    <% if (error_msg && error_msg.length > 0) { %><div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> <%= error_msg %></div><% } %>
+    <div class="contact-wrap">
+      <div class="contact-left">
+        <h3>Contact Information</h3>
+        <div class="ci"><div class="ci-icon"><i class="fas fa-phone"></i></div><div><strong>Phone</strong><br><a href="tel:+919411456856">+91 94114 56856</a></div></div>
+        <div class="ci"><div class="ci-icon"><i class="fab fa-whatsapp"></i></div><div><strong>WhatsApp</strong><br><a href="https://wa.me/919411456856">Chat with us</a></div></div>
+        <div class="ci"><div class="ci-icon"><i class="fas fa-envelope"></i></div><div><strong>Email</strong><br>info@vanshmedia.com</div></div>
+        <div class="ci"><div class="ci-icon"><i class="fas fa-clock"></i></div><div><strong>Hours</strong><br>Mon–Sat: 9AM – 7PM</div></div>
+        <div class="contact-socials">
+          <a href="#" class="cs-btn ig"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="cs-btn yt"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/919411456856" class="cs-btn wa"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <h3>Send Your Inquiry</h3>
+        <form action="/contact" method="POST" enctype="multipart/form-data" class="cform">
+          <div class="frow">
+            <div class="fg"><label>Your Name *</label><input type="text" name="name" placeholder="Full name" required></div>
+            <div class="fg"><label>Phone Number *</label><input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>Email Address *</label><input type="email" name="email" placeholder="your@email.com" required></div>
+            <div class="fg"><label>Business/Channel Name</label><input type="text" name="businessName" placeholder="Your business name"></div>
+          </div>
+          <div class="fg">
+            <label>Select Package *</label>
+            <select name="package" id="pkgSelect" required>
+              <option value="">-- Choose a Package --</option>
+              <option value="basic">Basic — ₹499/month</option>
+              <option value="medium">Medium — ₹2,999/month</option>
+              <option value="high">High — ₹3,499/month</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Message</label>
+            <textarea name="message" rows="4" placeholder="Tell us about your channel/brand..."></textarea>
+          </div>
+          <div class="fg">
+            <label>Upload Files (optional — max 5 files, 10MB each)</label>
+            <div class="upload-area" id="uploadArea">
+              <input type="file" name="files" id="fileInput" multiple accept="image/*,video/*,.pdf,.doc,.docx">
+              <div class="upload-inner">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Click or drag files here</p>
+                <span>Images, Videos, PDFs accepted</span>
+              </div>
+            </div>
+            <div id="fileList"></div>
+          </div>
+          <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+const ua = document.getElementById('uploadArea');
+const fi = document.getElementById('fileInput');
+const fl = document.getElementById('fileList');
+ua.addEventListener('click', () => fi.click());
+ua.addEventListener('dragover', e => { e.preventDefault(); ua.classList.add('drag-over'); });
+ua.addEventListener('dragleave', () => ua.classList.remove('drag-over'));
+ua.addEventListener('drop', e => { e.preventDefault(); ua.classList.remove('drag-over'); showFiles(e.dataTransfer.files); });
+fi.addEventListener('change', () => showFiles(fi.files));
+function showFiles(files) {
+  fl.innerHTML = '';
+  Array.from(files).forEach(f => {
+    const d = document.createElement('div'); d.className = 'fi-item';
+    d.innerHTML = `<i class="fas fa-file"></i> ${f.name} <span>(${(f.size/1024/1024).toFixed(2)}MB)</span>`;
+    fl.appendChild(d);
+  });
+}
+const p = new URLSearchParams(window.location.search).get('plan');
+if (p) document.getElementById('pkgSelect').value = p;
+</script>
+<%- include('partials/footer') %>

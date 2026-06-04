@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="sb-brand">Admin Panel</div>
+    <nav class="sb-nav">
+      <a href="/admin/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="/admin/contacts" class="active"><i class="fas fa-inbox"></i> Inquiries</a>
+      <a href="/admin/users"><i class="fas fa-users"></i> Clients</a>
+      <a href="/auth/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+  </aside>
+  <main class="dash-main">
+    <% if (success_msg && success_msg.length > 0) { %><div class="alert alert-success"><%= success_msg %></div><% } %>
+    <div class="dash-hd"><h1>Inquiry Detail</h1><a href="/admin/contacts" class="btn-secondary">← Back</a></div>
+    <div class="detail-grid">
+      <div class="dcard">
+        <h3>Client Info</h3>
+        <p><strong>Name:</strong> <%= contact.name %></p>
+        <p><strong>Email:</strong> <%= contact.email %></p>
+        <p><strong>Phone:</strong> <a href="tel:<%= contact.phone %>"><%= contact.phone %></a></p>
+        <p><strong>Business:</strong> <%= contact.businessName || 'N/A' %></p>
+        <p><strong>Package:</strong> <span class="bdg bdg-<%= contact.package %>"><%= contact.package.toUpperCase() %></span></p>
+        <p><strong>Date:</strong> <%= new Date(contact.createdAt).toLocaleString('en-IN') %></p>
+        <p><strong>Message:</strong><br><%= contact.message || 'No message' %></p>
+        <div class="qa-btns">
+          <a href="tel:<%= contact.phone %>" class="qa-btn qa-phone"><i class="fas fa-phone"></i> Call</a>
+          <a href="https://wa.me/91<%= contact.phone.replace(/\D/g,'') %>" target="_blank" class="qa-btn qa-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+      <div class="dcard">
+        <h3>Uploaded Files</h3>
+        <% if (contact.files.length === 0) { %>
+          <p style="color:#888">No files uploaded</p>
+        <% } else { %>
+          <% contact.files.forEach(f => { %>
+          <div class="file-row"><i class="fas fa-file"></i> <a href="/uploads/<%= f.filename %>" target="_blank"><%= f.originalname %></a></div>
+          <% }) %>
+        <% } %>
+      </div>
+      <div class="dcard">
+        <h3>Update Status</h3>
+        <form action="/admin/contacts/<%= contact._id %>/update" method="POST" class="aform">
+          <div class="fg">
+            <label>Status</label>
+            <select name="status">
+              <option value="pending"   <%= contact.status==='pending'?'selected':'' %>>Pending</option>
+              <option value="reviewing" <%= contact.status==='reviewing'?'selected':'' %>>Reviewing</option>
+              <option value="approved"  <%= contact.status==='approved'?'selected':'' %>>Approved</option>
+              <option value="rejected"  <%= contact.status==='rejected'?'selected':'' %>>Rejected</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Admin Notes</label>
+            <textarea name="adminNotes" rows="3"><%= contact.adminNotes %></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Update</button>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+<%- include('../partials/footer') %>

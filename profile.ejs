@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+<div class="dash-layout">
+  <aside class="sidebar user-sb">
+    <div class="sb-brand">My Dashboard</div>
+    <nav class="sb-nav">
+      <a href="/user/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="/user/profile" class="active"><i class="fas fa-user"></i> My Profile</a>
+      <a href="/contact"><i class="fas fa-plus-circle"></i> New Inquiry</a>
+      <a href="/auth/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+  </aside>
+  <main class="dash-main">
+    <div class="dash-hd"><h1>My Profile</h1></div>
+    <div class="dcard" style="max-width:500px">
+      <p><strong>Name:</strong> <%= userDoc.name %></p>
+      <p><strong>Email:</strong> <%= userDoc.email %></p>
+      <p><strong>Phone:</strong> <%= userDoc.phone || 'Not set' %></p>
+      <p><strong>Package:</strong> <span class="bdg bdg-<%= userDoc.package %>"><%= userDoc.package.toUpperCase() %></span></p>
+      <p><strong>Member Since:</strong> <%= new Date(userDoc.createdAt).toLocaleDateString('en-IN') %></p>
+    </div>
+  </main>
+</div>
+<%- include('../partials/footer') %>

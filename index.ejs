@@ -1,0 +1,100 @@
+<%- include('partials/header') %>
+
+<% if (success_msg && success_msg.length > 0) { %><div class="alert alert-success"><i class="fas fa-check-circle"></i> <%= success_msg %></div><% } %>
+<% if (error_msg && error_msg.length > 0) { %><div class="alert alert-error"><i class="fas fa-exclamation-circle"></i> <%= error_msg %></div><% } %>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="hero-badge">🚀 India's Growing Social Media Agency</span>
+      <h1>Grow Your Brand<br><span class="gradient-text">Digitally</span> with Us</h1>
+      <p>Vansh Media transforms your social media presence with professional video editing, content creation & strategic growth solutions.</p>
+      <div class="hero-btns">
+        <a href="/contact" class="btn-primary">Get Started Today</a>
+        <a href="/pricing" class="btn-secondary">View Plans</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hs"><span>50+</span>Happy Clients</div>
+        <div class="hs"><span>500+</span>Videos Edited</div>
+        <div class="hs"><span>3+</span>Years Exp.</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-circle"></div>
+      <div class="fc fc1"><i class="fab fa-instagram"></i> Reels & Posts</div>
+      <div class="fc fc2"><i class="fab fa-youtube"></i> YouTube Editing</div>
+      <div class="fc fc3"><i class="fas fa-chart-line"></i> Growth Strategy</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-tag">What We Do</span>
+      <h2>Professional Services</h2>
+      <p>Everything you need to dominate social media</p>
+    </div>
+    <div class="srv-grid">
+      <div class="srv-card"><div class="srv-ico"><i class="fab fa-youtube"></i></div><h3>YouTube Editing</h3><p>Professional cuts, transitions, color grading & motion graphics</p></div>
+      <div class="srv-card"><div class="srv-ico"><i class="fab fa-instagram"></i></div><h3>Instagram Reels</h3><p>Trending edits with viral hooks, music sync & engaging effects</p></div>
+      <div class="srv-card"><div class="srv-ico"><i class="fas fa-film"></i></div><h3>Shorts / IT Shorts</h3><p>Optimized short-form content for maximum reach</p></div>
+      <div class="srv-card"><div class="srv-ico"><i class="fas fa-image"></i></div><h3>Thumbnails & Covers</h3><p>Eye-catching designs that drive more clicks</p></div>
+      <div class="srv-card"><div class="srv-ico"><i class="fas fa-chess"></i></div><h3>Content Strategy</h3><p>Topic research, content ideas & competitor analysis</p></div>
+      <div class="srv-card"><div class="srv-ico"><i class="fas fa-search"></i></div><h3>Competitor Analysis</h3><p>Deep insights to find your growth opportunities</p></div>
+    </div>
+    <div class="text-center"><a href="/services" class="btn-primary">View All Services</a></div>
+  </div>
+</section>
+
+<!-- PRICING PREVIEW -->
+<section class="section dark-bg">
+  <div class="container">
+    <div class="sec-head light">
+      <span class="sec-tag-light">Simple Pricing</span>
+      <h2>Choose Your Plan</h2>
+      <p>No hidden fees. Cancel anytime.</p>
+    </div>
+    <div class="price-grid">
+      <div class="pc">
+        <h3>Basic</h3>
+        <div class="price-amt">₹499<span>/month</span></div>
+        <ul><li><i class="fas fa-check"></i> 4 Reels Editing</li><li><i class="fas fa-check"></i> Basic Thumbnails</li><li><i class="fas fa-check"></i> WhatsApp Support</li></ul>
+        <a href="/contact?plan=basic" class="btn-plan-outline">Get Started</a>
+      </div>
+      <div class="pc pc-featured">
+        <span class="pc-popular">Most Popular</span>
+        <h3>Medium</h3>
+        <div class="price-amt">₹2,999<span>/month</span></div>
+        <ul><li><i class="fas fa-check"></i> YouTube + Reels Editing</li><li><i class="fas fa-check"></i> 12 Videos/Month</li><li><i class="fas fa-check"></i> Custom Thumbnails</li><li><i class="fas fa-check"></i> Shorts Editing</li></ul>
+        <a href="/contact?plan=medium" class="btn-plan-solid">Get Started</a>
+      </div>
+      <div class="pc">
+        <h3>High</h3>
+        <div class="price-amt">₹3,499<span>/month</span></div>
+        <ul><li><i class="fas fa-check"></i> Everything in Medium</li><li><i class="fas fa-check"></i> Content Strategy</li><li><i class="fas fa-check"></i> Competitor Analysis</li><li><i class="fas fa-check"></i> Dedicated Manager</li></ul>
+        <a href="/contact?plan=high" class="btn-plan-outline">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Ready to Grow Your Brand?</h2>
+      <p>Contact us today and let's build your social media empire together</p>
+      <div class="cta-btns">
+        <a href="tel:+919411456856" class="btn-phone"><i class="fas fa-phone"></i> +91 94114 56856</a>
+        <a href="https://wa.me/919411456856" class="btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="/contact" class="btn-primary">Send Inquiry</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

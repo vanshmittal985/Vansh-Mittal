@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="sb-brand">Admin Panel</div>
+    <nav class="sb-nav">
+      <a href="/admin/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="/admin/contacts" class="active"><i class="fas fa-inbox"></i> Inquiries</a>
+      <a href="/admin/users"><i class="fas fa-users"></i> Clients</a>
+      <a href="/auth/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+  </aside>
+  <main class="dash-main">
+    <div class="dash-hd"><h1>Inquiries</h1></div>
+    <div class="filter-bar">
+      <a href="/admin/contacts" class="fbtn <%= currentStatus==='all'?'fbtn-active':'' %>">All</a>
+      <a href="/admin/contacts?status=pending" class="fbtn <%= currentStatus==='pending'?'fbtn-active':'' %>">Pending</a>
+      <a href="/admin/contacts?status=reviewing" class="fbtn <%= currentStatus==='reviewing'?'fbtn-active':'' %>">Reviewing</a>
+      <a href="/admin/contacts?status=approved" class="fbtn <%= currentStatus==='approved'?'fbtn-active':'' %>">Approved</a>
+      <a href="/admin/contacts?status=rejected" class="fbtn <%= currentStatus==='rejected'?'fbtn-active':'' %>">Rejected</a>
+    </div>
+    <div class="table-box">
+      <table class="dtable">
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Package</th><th>Status</th><th>Files</th><th>Date</th><th>Action</th></tr></thead>
+        <tbody>
+          <% contacts.forEach(c => { %>
+          <tr>
+            <td><%= c.name %></td>
+            <td><%= c.email %></td>
+            <td><a href="tel:<%= c.phone %>"><%= c.phone %></a></td>
+            <td><span class="bdg bdg-<%= c.package %>"><%= c.package.toUpperCase() %></span></td>
+            <td><span class="sbdg sbdg-<%= c.status %>"><%= c.status %></span></td>
+            <td><%= c.files.length %></td>
+            <td><%= new Date(c.createdAt).toLocaleDateString('en-IN') %></td>
+            <td><a href="/admin/contacts/<%= c._id %>" class="btn-xs">View</a></td>
+          </tr>
+          <% }) %>
+          <% if(contacts.length === 0) { %><tr><td colspan="8" style="text-align:center;padding:2rem;color:#888">No inquiries found</td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<%- include('../partials/footer') %>

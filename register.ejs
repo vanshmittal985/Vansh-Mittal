@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand"><span class="logo-v">V</span>ansh <span class="logo-accent">Media</span></div>
+    <h2>Create Account</h2>
+    <p class="auth-sub">Join Vansh Media today</p>
+    <% if (error_msg && error_msg.length > 0) { %><div class="alert alert-error"><%= error_msg %></div><% } %>
+    <form action="/auth/register" method="POST" class="aform">
+      <div class="fg"><label>Full Name *</label><input type="text" name="name" placeholder="Your full name" required></div>
+      <div class="fg"><label>Email Address *</label><input type="email" name="email" placeholder="your@email.com" required></div>
+      <div class="fg"><label>Phone Number</label><input type="tel" name="phone" placeholder="+91 XXXXX XXXXX"></div>
+      <div class="fg"><label>Password *</label><input type="password" name="password" placeholder="Min 6 characters" required minlength="6"></div>
+      <div class="fg"><label>Confirm Password *</label><input type="password" name="confirmPassword" placeholder="Repeat password" required></div>
+      <button type="submit" class="btn-submit">Create Account</button>
+    </form>
+    <p class="auth-link">Already have account? <a href="/auth/login">Sign In</a></p>
+    <p class="auth-link"><a href="/">← Back to Home</a></p>
+  </div>
+</div>
+<%- include('../partials/footer') %>

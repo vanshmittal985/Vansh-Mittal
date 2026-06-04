@@ -1,0 +1,49 @@
+<%- include('../partials/header') %>
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="sb-brand">Admin Panel</div>
+    <nav class="sb-nav">
+      <a href="/admin/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="/admin/contacts"><i class="fas fa-inbox"></i> Inquiries</a>
+      <a href="/admin/users" class="active"><i class="fas fa-users"></i> Clients</a>
+      <a href="/auth/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+  </aside>
+  <main class="dash-main">
+    <% if (success_msg && success_msg.length > 0) { %><div class="alert alert-success"><%= success_msg %></div><% } %>
+    <div class="dash-hd"><h1>Manage Clients</h1></div>
+    <div class="table-box">
+      <table class="dtable">
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Package</th><th>Status</th><th>Joined</th><th>Action</th></tr></thead>
+        <tbody>
+          <% users.forEach(u => { %>
+          <tr>
+            <td><%= u.name %></td>
+            <td><%= u.email %></td>
+            <td><%= u.phone || 'N/A' %></td>
+            <td>
+              <form action="/admin/users/<%= u._id %>/package" method="POST" style="display:inline">
+                <select name="package" onchange="this.form.submit()" style="padding:0.3rem;border-radius:6px;border:1px solid #ddd">
+                  <option value="none"   <%= u.package==='none'  ?'selected':'' %>>None</option>
+                  <option value="basic"  <%= u.package==='basic' ?'selected':'' %>>Basic</option>
+                  <option value="medium" <%= u.package==='medium'?'selected':'' %>>Medium</option>
+                  <option value="high"   <%= u.package==='high'  ?'selected':'' %>>High</option>
+                </select>
+              </form>
+            </td>
+            <td><span class="sbdg sbdg-<%= u.isActive?'approved':'rejected' %>"><%= u.isActive?'Active':'Inactive' %></span></td>
+            <td><%= new Date(u.createdAt).toLocaleDateString('en-IN') %></td>
+            <td>
+              <% if (u.phone) { %>
+              <a href="https://wa.me/91<%= u.phone.replace(/\D/g,'') %>" target="_blank" class="btn-xs-wa"><i class="fab fa-whatsapp"></i></a>
+              <% } %>
+            </td>
+          </tr>
+          <% }) %>
+          <% if(users.length===0){ %><tr><td colspan="7" style="text-align:center;padding:2rem;color:#888">No clients yet</td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<%- include('../partials/footer') %>
